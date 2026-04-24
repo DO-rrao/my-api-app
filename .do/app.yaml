@@ -14,4 +14,5 @@ services:
 databases:
   - name: db
     engine: MYSQL
-    production: false
+    production: true
+    cluster_name: my-api-db
