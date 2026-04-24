@@ -1,0 +1,17 @@
+name: my-api-app
+services:
+  - name: api
+    github:
+      repo: DO-rrao/my-api-app
+      branch: main
+    build_command: npm install
+    run_command: node server.js
+    http_port: 8080
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: "${db.DATABASE_URL}"
+databases:
+  - name: db
+    engine: MYSQL
+    production: false
